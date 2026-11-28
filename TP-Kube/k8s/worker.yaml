@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: worker } }
+  template:
+    metadata: { labels: { app: worker } }
+    spec:
+      containers:
+      - name: worker
+        image: dockersamples/examplevotingapp_worker:latest   # à épingler sur un tag précis
+        resources:
+          requests: { cpu: 50m, memory: 64Mi }
+          limits: { cpu: 300m, memory: 256Mi }

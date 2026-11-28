@@ -1,0 +1,29 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: vote
+spec:
+  parentRefs:
+  - name: tp-gateway
+    namespace: gateway-tp
+  hostnames:
+  - vote.etudiant1.4.178.24.69.nip.io
+  rules:
+  - backendRefs:
+    - name: vote
+      port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: result
+spec:
+  parentRefs:
+  - name: tp-gateway
+    namespace: gateway-tp
+  hostnames:
+  - result.etudiant1.4.178.24.69.nip.io
+  rules:
+  - backendRefs:
+    - name: result
+      port: 80
